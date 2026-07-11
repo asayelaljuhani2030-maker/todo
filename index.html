@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+ <div class="todo-app">
+    <h1>Todo App</h1>
+<img src="image/image_1448-01-25_18-38-31.jpg" alt="todo image">
+</div>
+<div class="row">
+    <input type="text" id="input-task" placeholder="Enter your task">
+    <button class="btn" onclick="addTodo()">Add</button>
+</div>
+    <h3>Total Todos: <span id="counter">0</span></h3>
+
+    <ul id="todoList"> </ul>
+
+</div>
+<script>
+
+let counter = 0;
+
+
+
+    const input = document.getElementById("input-task");
+    const list = document.getElementById("todoList");
+  
+    
+    function addTodo(){
+
+    let taskvalue = input.value;
+
+    if(taskvalue == ""){
+        alert("Please enter a task");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    let task = document.createElement("span");
+    task.innerHTML = taskvalue;
+
+    let edit = document.createElement("button");
+    edit.innerHTML = "Edit";
+
+    let del = document.createElement("button");
+    del.innerHTML = "Delete";
+
+    li.appendChild(task);
+    li.appendChild(edit);
+    li.appendChild(del);
+
+    list.appendChild(li);
+
+    counter++;
+    document.getElementById("counter").innerHTML = counter;
+
+    input.value = "";
+
+    
+    del.onclick = function(){
+
+        li.remove();
+
+        counter--;
+
+        document.getElementById("counter").innerHTML = counter;
+
+    }
+
+edit.onclick = function(){
+
+    let newTask = prompt("Edit task", task.innerHTML);
+
+    if(newTask != "" && newTask != null){
+        task.innerHTML = newTask;
+    }
+
+}
+
+}
+</script>
+
+</body>
+</html>
